@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-4">
         <div className="md:col-span-1">
           <span className="mb-4 inline-block rounded-xl bg-white px-3 py-1.5">
-            <img src="/new logo saillon final .jpeg" alt="Saillon Pharma" className="h-11 w-auto" />
+            <img src="/new-logo.jpeg" alt="Saillon Pharma" className="h-11 w-auto" />
           </span>
           <p>
             Saillon Global Health Partners: a pharmaceutical product marketplace

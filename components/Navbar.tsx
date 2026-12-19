@@ -30,7 +30,7 @@ export default function Navbar() {
       />
       <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-6">
         <Link href="/" className="rounded-xl bg-white px-2.5 py-1 shadow-md">
-          <img src="/new logo saillon final .jpeg" alt="Saillon Pharma" className="h-10 w-auto" />
+          <img src="/new-logo.jpeg" alt="Saillon Pharma" className="h-10 w-auto" />
         </Link>
         <div className="hidden gap-7 text-sm font-medium lg:flex">
           {nav.map(([l, h]) => (
