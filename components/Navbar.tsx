@@ -52,7 +52,7 @@ export default function Navbar() {
           </Link>
           <Link
             href="/#partner"
-            className="rounded-full bg-gold px-4 py-2 font-semibold text-navy transition hover:-translate-y-0.5"
+            className="rounded-full bg-[#F47745] px-4 py-2 font-semibold text-navy transition hover:-translate-y-0.5"
           >
             Join as Vendor
           </Link>
