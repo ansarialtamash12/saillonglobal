@@ -1,0 +1,11 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html{scroll-behavior:smooth}
+body{@apply bg-mist font-sans text-navy antialiased}
+.grid-bg{background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 72%);mask-image:radial-gradient(ellipse at 60% 40%,#000 20%,transparent 72%)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.marquee{animation:marquee 32s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+.dash{stroke-dasharray:5 7;animation:dash 2s linear infinite}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px)}
+:focus-visible{outline:3px solid #D9A52B;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
