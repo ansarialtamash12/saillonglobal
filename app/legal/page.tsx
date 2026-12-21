@@ -21,6 +21,27 @@ const facts = (rows: [string, string][]) => (
   </dl>
 );
 
+const legalContent: Record<string, { title: string; text: string }[]> = {
+  privacy: [
+    {
+      title: "Privacy Policy",
+      text: "Saillon Pharma respects your privacy and protects the personal details you share with us. We only collect basic information like name, contact number, email, and address submitted through inquiry forms. Your data is used solely to respond to inquiries, share catalogs, and provide customer support. We never sell, rent, or trade your personal information with third parties. Reasonable security measures are maintained to keep your data safe. Using this website means you consent to this privacy policy.",
+    },
+  ],
+  terms: [
+    {
+      title: "Terms & Conditions",
+      text: "All products displayed are manufactured and supplied by Saillon Pharma. Product compositions, pack sizes, and formulations are subject to change without prior notice. Orders are subject to availability and official confirmation from our team. Unauthorized use or reproduction of catalog images and brand names is strictly prohibited. Payment and delivery terms are governed by the agreed invoice. By using this website, you agree to these terms and applicable jurisdiction.",
+    },
+  ],
+  disclaimer: [
+    {
+      title: "Disclaimer",
+      text: "All product details shown on this website are for general information and trade reference only. This catalog does not constitute medical advice or a recommendation to use any product without consulting a healthcare professional. Images are indicative and actual packaging, pack size, or appearance may vary. All trademarks belong to their respective owners. Saillon Pharma is not liable for any loss or adverse effect from improper reliance on website content. Please refer to the physical product label or contact us for exact formulation details.",
+    },
+  ],
+};
+
 export default function Legal() {
   return (
     <main>
@@ -194,17 +215,18 @@ export default function Legal() {
           </div>
         </Reveal>
         <div className="mt-14 grid gap-10 md:grid-cols-3">
-          {[
-            ["privacy", "Privacy Policy"],
-            ["terms", "Terms & Conditions"],
-            ["disclaimer", "Disclaimer"],
-          ].map(([id, t]) => (
+          {(
+            [
+              ["privacy", "Privacy Policy"],
+              ["terms", "Terms & Conditions"],
+              ["disclaimer", "Disclaimer"],
+            ] as const
+          ).map(([id, t]) => (
             <Reveal key={id}>
               <div id={id} className="scroll-mt-28">
                 <h3 className="font-display text-xl">{t}</h3>
-                <p className="mt-2 text-sm text-slate-500">
-                  [Editable placeholder. Final text to be supplied after legal
-                  review.]
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  {legalContent[id][0].text}
                 </p>
               </div>
             </Reveal>

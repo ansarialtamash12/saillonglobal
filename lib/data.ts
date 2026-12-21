@@ -1,11 +1,11 @@
 export const nav: [string, string][] = [["Home","/"],["Products","/#products"],["Vendors","/#vendors"],["How It Works","/#how"],["About Us","/#about"],["Legal","/legal"],["Contact","/#contact"]];
 export const products = [
-  { cat: "Tablets & Capsules", name: "Amoxicillin 500 mg Capsules", form: "Capsule · Pack of 100", mk: "Kenya, Uganda", c: "#079B8E" },
-  { cat: "Tablets & Capsules", name: "Paracetamol 500 mg Tablets", form: "Tablet · Pack of 200", mk: "Zambia, Rwanda", c: "#123D68" },
-  { cat: "Syrups & Suspensions", name: "Oral Rehydration Suspension", form: "Suspension · 100 ml", mk: "Tanzania, Kenya", c: "#D9A52B" },
-  { cat: "Injections", name: "Sterile Water for Injection", form: "Ampoule · Box of 50", mk: "South Africa, Botswana", c: "#0B2545" },
-  { cat: "Healthcare Products", name: "Nitrile Examination Gloves", form: "Box of 100", mk: "Kenya, Zambia", c: "#E85D2A" },
-  { cat: "Other Approved Products", name: "Digital Thermometer", form: "Single unit · Boxed", mk: "Uganda, Rwanda", c: "#123D68" },
+  { cat: "Tablets & Capsules", name: "Amoxicillin 500 mg Capsules", form: "Capsule · Pack of 100", mk: "Kenya, Uganda", c: "#079B8E", img: "/Amoxicillin.png" },
+  { cat: "Tablets & Capsules", name: "Paracetamol 500 mg Tablets", form: "Tablet · Pack of 200", mk: "Zambia, Rwanda", c: "#123D68", img: "/paracetamol.png" },
+  { cat: "Syrups & Suspensions", name: "Oral Rehydration Suspension", form: "Suspension · 100 ml", mk: "Tanzania, Kenya", c: "#D9A52B", img: "/oral.png" },
+  { cat: "Injections", name: "Sterile Water for Injection", form: "Ampoule · Box of 50", mk: "South Africa, Botswana", c: "#0B2545", img: "/sterile.png" },
+  { cat: "Healthcare Products", name: "Nitrile Examination Gloves", form: "Box of 100", mk: "Kenya, Zambia", c: "#E85D2A", img: "/nitrile.png" },
+  { cat: "Other Approved Products", name: "Digital Thermometer", form: "Single unit · Boxed", mk: "Uganda, Rwanda", c: "#123D68", img: "/Thermometer.png" },
 ];
 export const markets = [
   { n: "South Africa", x: 250, y: 375, d: "Established healthcare market with strong import and wholesale channels." },

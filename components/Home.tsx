@@ -184,15 +184,15 @@ function Hero() {
               b: "Sample source",
               f: "#fff",
             },
-         {
-  x: 30,
-  y: 300,
-  w: 165,
-  e: "💊",
-  a: "Product packs",
-  b: "Batch + expiry",
-  f: "#fff",
-},
+            {
+              x: 30,
+              y: 300,
+              w: 165,
+              e: "💊",
+              a: "Product packs",
+              b: "Batch + expiry",
+              f: "#fff",
+            },
             {
               x: 380,
               y: 70,
@@ -202,7 +202,15 @@ function Hero() {
               b: "In transit",
               f: "#fff",
             },
-           { x: 340, y: 330, w: 175, e: "🏬", a: "African warehouse", b: "Vendor stock", f: "#F47745" },
+            {
+              x: 340,
+              y: 330,
+              w: 175,
+              e: "🏬",
+              a: "African warehouse",
+              b: "Vendor stock",
+              f: "#F47745",
+            },
           ].map((c, i) => (
             <motion.g key={i} {...float(i * 0.8)}>
               <rect
@@ -349,74 +357,70 @@ function Products() {
           and permissions in each country. Prescription and controlled medicines
           are not universally available.
         </p>
-        <div className="my-7 flex flex-wrap gap-2">
-          {cats.map((k) => (
-            <button
-              key={k}
-              onClick={() => setC(k)}
-              className={`relative rounded-full border px-4 py-2 text-sm transition ${c === k ? "border-navy text-white" : "border-slate-200 hover:border-teal"}`}
-            >
-              {c === k && (
-                <motion.span
-                  layoutId="tab"
-                  className="absolute inset-0 rounded-full bg-navy"
-                />
-              )}
-              <span className="relative">{k}</span>
-            </button>
-          ))}
-        </div>
-        <motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
-            {list.map((p) => (
-              <motion.div
-                layout
-                key={p.name}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-              >
-                <Tilt className="h-full rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-2xl hover:shadow-navy/20">
-                  <div className="mb-4 grid h-40 place-items-center rounded-2xl bg-gradient-to-br from-teal/10 to-blue/10">
-                    <motion.div
-                      whileHover={{ rotate: -4, y: -6 }}
-                      className="relative h-28 w-24 overflow-hidden rounded-md bg-white shadow-xl"
-                      style={{ transform: "rotateY(-14deg)" }}
-                    >
-                      <div className="h-9" style={{ background: p.c }} />
-                      <div className="absolute inset-x-2 bottom-3 space-y-1.5">
-                        <i className="block h-1 rounded bg-slate-200" />
-                        <i className="block h-1 rounded bg-slate-200" />
-                        <i className="block h-1 rounded bg-slate-200" />
-                      </div>
-                    </motion.div>
-                  </div>
-                  <span className="rounded-full bg-teal/10 px-3 py-1 text-xs font-semibold text-teal">
-                    {p.cat}
-                  </span>
-                  <h3 className="mt-3 font-display text-xl">{p.name}</h3>
-                  <p className="mb-4 mt-1 text-sm text-slate-500">
-                    {p.form}
-                    <br />
-                    Sample availability: {p.mk}
-                  </p>
-                  <Link
-                    href="#products"
-                    className="inline-flex rounded-full border border-navy px-4 py-2 text-sm font-medium transition hover:bg-navy hover:text-white"
-                  >
-                    View Details
-                  </Link>
-                </Tilt>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-        <Link
-          href="#products"
-          className="mt-8 inline-flex items-center gap-2 font-semibold text-teal"
-        >
-          Explore All Products <ArrowRight className="h-4 w-4" />
-        </Link>
+  <div className="my-7 flex flex-wrap gap-2">
+  {cats.map((k) => (
+    <button
+      key={k}
+      onClick={() => setC(k)}
+      className={`relative rounded-full border px-4 py-2 text-sm transition ${c === k ? "border-navy text-white" : "border-slate-200 hover:border-teal"}`}
+    >
+      {c === k && (
+        <motion.span
+          layoutId="tab"
+          className="absolute inset-0 rounded-full bg-navy"
+        />
+      )}
+      <span className="relative">{k}</span>
+    </button>
+  ))}
+</div>
+<motion.div layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  <AnimatePresence mode="popLayout">
+    {list.map((p) => (
+      <motion.div
+        layout
+        key={p.name}
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.9 }}
+      >
+        <Tilt className="h-full rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-2xl hover:shadow-navy/20">
+          <div className="relative mb-4 h-48 overflow-hidden rounded-2xl bg-gradient-to-br from-teal/10 to-blue/10">
+            <motion.img
+              whileHover={{ scale: 1.08 }}
+              transition={{ duration: 0.3 }}
+              src={p.img}
+              alt={p.name}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <span className="rounded-full bg-teal/10 px-3 py-1 text-xs font-semibold text-teal">
+            {p.cat}
+          </span>
+          <h3 className="mt-3 font-display text-xl">{p.name}</h3>
+          <p className="mb-4 mt-1 text-sm text-slate-500">
+            {p.form}
+            <br />
+            Sample availability: {p.mk}
+          </p>
+          <Link
+            href="#products"
+            className="inline-flex rounded-full border border-navy px-4 py-2 text-sm font-medium transition hover:bg-navy hover:text-white"
+          >
+            View Details
+          </Link>
+        </Tilt>
+      </motion.div>
+    ))}
+  </AnimatePresence>
+</motion.div>
+<Link
+  href="#products"
+  className="mt-8 inline-flex items-center gap-2 font-semibold text-teal"
+>
+  Explore All Products <ArrowRight className="h-4 w-4" />
+</Link>
       </div>
     </section>
   );
